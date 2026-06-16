@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Edutechy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<!-- AUTH -->
+<div id="auth-screen" class="screen active">
+  <div class="auth-bg">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  </div>
+  <div class="auth-wrap">
+    <div class="auth-logo">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <rect width="48" height="48" rx="16" fill="url(#lg)"/>
+        <path d="M13 24L22 15L31 24L22 33Z" fill="white" opacity="0.95"/>
+        <path d="M22 24L31 15L40 24L31 33Z" fill="white" opacity="0.45"/>
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#7C3AED"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs>
+      </svg>
+      <span class="logo-text">Edutechy</span>
+    </div>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="atab active" id="tab-in" onclick="switchTab('in')">Sign In</button>
+        <button class="atab" id="tab-up" onclick="switchTab('up')">Sign Up</button>
+      </div>
+      <div id="form-in" class="aform">
+        <div class="fg"><label>Email</label><input type="email" id="in-email" placeholder="you@example.com"/></div>
+        <div class="fg"><label>Password</label><input type="password" id="in-pass" placeholder="Your password" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+        <button class="btn-main full" onclick="doLogin()">Sign In</button>
+      </div>
+      <div id="form-up" class="aform hidden">
+        <div class="fg-row">
+          <div class="fg"><label>Full Name</label><input type="text" id="up-name" placeholder="Your name"/></div>
+          <div class="fg"><label>Username</label><input type="text" id="up-user" placeholder="coolkid"/></div>
+        </div>
+        <div class="fg"><label>Email</label><input type="email" id="up-email" placeholder="you@example.com"/></div>
+        <div class="fg-row">
+          <div class="fg"><label>Password</label><input type="password" id="up-pass" placeholder="Min 6 chars"/></div>
+          <div class="fg"><label>Age</label><input type="number" id="up-age" placeholder="12" min="5" max="18"/></div>
+        </div>
+        <button class="btn-main full" onclick="doSignup()">Create Account</button>
+      </div>
+      <div id="auth-msg" class="amsg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app-screen" class="screen">
+
+  <header class="topbar">
+    <button class="icon-btn" onclick="toggleSidebar()">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><rect y="2" width="18" height="2" rx="1"/><rect y="8" width="18" height="2" rx="1"/><rect y="14" width="12" height="2" rx="1"/></svg>
+    </button>
+    <div class="topbar-logo">
+      <svg width="22" height="22" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="16" fill="url(#lg2)"/><path d="M13 24L22 15L31 24L22 33Z" fill="white" opacity="0.95"/><path d="M22 24L31 15L40 24L31 33Z" fill="white" opacity="0.45"/><defs><linearGradient id="lg2" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#7C3AED"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs></svg>
+      Edutechy
+    </div>
+    <div class="xp-chip" id="xp-chip">0 XP</div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <div id="sidebar" class="sidebar">
+    <div class="sb-user">
+      <div class="sb-av">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="9" r="5" stroke="white" stroke-width="1.8"/><path d="M3 23c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="white" stroke-width="1.8"/></svg>
+      </div>
+      <div><div class="sb-name" id="sb-name">—</div><div class="sb-handle" id="sb-handle">@—</div></div>
+    </div>
+    <nav>
+      <a class="sbi active" data-p="home" onclick="go('home')"><svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2L2 8v10h5v-5h6v5h5V8z"/></svg>Home</a>
+      <a class="sbi" data-p="community" onclick="go('community')"><svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor"><circle cx="7" cy="8" r="3"/><circle cx="13" cy="8" r="3"/><path d="M1 17c0-3.314 2.686-6 6-6a5.97 5.97 0 012.87.733A6 6 0 0119 17" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Community</a>
+      <a class="sbi" data-p="games" onclick="go('games')"><svg width="15" height="15" viewBox="0 0 20 20" fill="none"><rect x="2" y="5" width="16" height="10" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M7 10h2m1-1v2M13 10h.01M15 10h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Games</a>
+      <a class="sbi" data-p="tracks" onclick="go('tracks')"><svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor"><path d="M2 14l4-4 3 3 4-5 5 6H2z"/></svg>My Tracks</a>
+      <a class="sbi" data-p="chat" onclick="go('chat')"><svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor"><path d="M2 4h16v10H3l-1 3V4z"/></svg>Chat</a>
+      <a class="sbi" data-p="bot" onclick="go('bot')"><svg width="15" height="15" viewBox="0 0 20 20" fill="none"><rect x="4" y="6" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="10" r="1" fill="currentColor"/><path d="M10 6V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>AI Bot</a>
+      <a class="sbi" data-p="pdf" onclick="go('pdf')"><svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M4 2h8l4 4v12H4z" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v4h4M7 11h6M7 14h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Study PDFs</a>
+      <a class="sbi" data-p="profile" onclick="go('profile')"><svg width="15" height="15" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M2 18c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="currentColor" stroke-width="1.5"/></svg>Profile</a>
+      <a class="sbi" data-p="settings" onclick="go('settings')"><svg width="15" height="15" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 2l-.5 2.5A5.5 5.5 0 005 6.3L2.5 5.5 1 8l2 1.5a5.5 5.5 0 000 2L1 13l1.5 2.5 2.5-.8A5.5 5.5 0 008 16.5L8.5 19h3l.5-2.5a5.5 5.5 0 002.5-1.8l2.5.8L18.5 13l-2-1.5a5.5 5.5 0 000-2l2-1.5L17 5.5l-2.5.8A5.5 5.5 0 0012 4.5L11.5 2H8z" stroke="currentColor" stroke-width="1.5"/></svg>Settings</a>
+      <a class="sbi sbi-logout" onclick="doLogout()"><svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M7 3H3v14h4M13 7l4 3-4 3M8 10h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Logout</a>
+    </nav>
+  </div>
+  <div id="sb-overlay" class="sb-overlay" onclick="toggleSidebar()"></div>
+
+  <main class="content">
+
+    <!-- HOME -->
+    <div id="pg-home" class="pg active">
+      <div class="hero">
+        <div class="hero-particles">
+          <i class="pt" style="--x:10%;--y:20%;--d:6s;--s:4px;--c:#7C3AED"></i>
+          <i class="pt" style="--x:80%;--y:30%;--d:8s;--c:#2563EB;--s:3px"></i>
+          <i class="pt" style="--x:30%;--y:70%;--d:5s;--c:#10B981;--s:5px;--delay:2s"></i>
+          <i class="pt" style="--x:70%;--y:65%;--d:7s;--c:#A78BFA;--s:3px;--delay:1s"></i>
+          <i class="pt" style="--x:55%;--y:15%;--d:9s;--c:#60A5FA;--s:4px;--delay:3s"></i>
+        </div>
+        <div class="hero-glow g1"></div>
+        <div class="hero-glow g2"></div>
+        <div class="hero-inner">
+          <div class="hero-eyebrow">Welcome back</div>
+          <h1 class="hero-title" id="hero-name">Explorer</h1>
+          <p class="hero-sub">Keep learning. Keep growing. Every day counts.</p>
+          <div class="hero-stats">
+            <div class="hs"><div class="hs-n" id="h-xp">0</div><div class="hs-l">XP Points</div></div>
+            <div class="hs-sep"></div>
+            <div class="hs"><div class="hs-n" id="h-games">0</div><div class="hs-l">Games</div></div>
+            <div class="hs-sep"></div>
+            <div class="hs"><div class="hs-n" id="h-followers">0</div><div class="hs-l">Followers</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-about">
+        <div class="sec-eyebrow">WHAT IS EDUTECHY</div>
+        <h2 class="sec-title">Learn. Play. Connect.</h2>
+        <p class="sec-body">Edutechy is an all-in-one learning platform built for students. Join a community of learners, play educational games to earn XP, study with curated PDFs, chat live with classmates, and get instant help from an AI bot — all from your phone.</p>
+        <div class="feature-list">
+          <div class="feat"><div class="feat-bar" style="background:#7C3AED"></div><div><b>Community</b><br/><span>Post, like, comment and connect with other students</span></div></div>
+          <div class="feat"><div class="feat-bar" style="background:#2563EB"></div><div><b>Games</b><br/><span>Play educational games and earn XP points</span></div></div>
+          <div class="feat"><div class="feat-bar" style="background:#10B981"></div><div><b>AI Bot</b><br/><span>Ask any question and get a clear instant answer</span></div></div>
+          <div class="feat"><div class="feat-bar" style="background:#F59E0B"></div><div><b>Study PDFs</b><br/><span>Access learning material added by your teachers</span></div></div>
+        </div>
+      </div>
+
+      <div class="home-section">
+        <div class="sec-eyebrow">QUICK ACCESS</div>
+        <div class="quick-grid">
+          <div class="qc" onclick="go('community')"><div class="qc-icon" style="background:linear-gradient(135deg,#7C3AED,#A855F7)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="7" cy="8" r="3" stroke="white" stroke-width="1.5"/><circle cx="13" cy="8" r="3" stroke="white" stroke-width="1.5"/><path d="M1 17c0-3.314 2.686-6 6-6a6 6 0 0112 0" stroke="white" stroke-width="1.5"/></svg></div><span>Community</span></div>
+          <div class="qc" onclick="go('games')"><div class="qc-icon" style="background:linear-gradient(135deg,#1D4ED8,#3B82F6)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="5" width="16" height="10" rx="3" stroke="white" stroke-width="1.5"/><path d="M7 10h2m1-1v2M13 10h.01M15 10h.01" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div><span>Games</span></div>
+          <div class="qc" onclick="go('bot')"><div class="qc-icon" style="background:linear-gradient(135deg,#059669,#10B981)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="4" y="6" width="12" height="9" rx="2" stroke="white" stroke-width="1.5"/><circle cx="8" cy="10" r="1" fill="white"/><circle cx="12" cy="10" r="1" fill="white"/><path d="M10 6V3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div><span>AI Bot</span></div>
+          <div class="qc" onclick="go('pdf')"><div class="qc-icon" style="background:linear-gradient(135deg,#D97706,#F59E0B)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 2h8l4 4v12H4z" stroke="white" stroke-width="1.5"/><path d="M12 2v4h4M7 11h6M7 14h4" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div><span>PDFs</span></div>
+          <div class="qc" onclick="go('chat')"><div class="qc-icon" style="background:linear-gradient(135deg,#DB2777,#EC4899)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 4h16v10H3l-1 3V4z" stroke="white" stroke-width="1.5"/><path d="M6 9h8M6 12h5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div><span>Chat</span></div>
+          <div class="qc" onclick="go('tracks')"><div class="qc-icon" style="background:linear-gradient(135deg,#7C3AED,#4F46E5)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 14l4-4 3 3 4-5 5 6H2z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/></svg></div><span>Tracks</span></div>
+        </div>
+      </div>
+
+      <div class="home-section">
+        <div class="sec-eyebrow">FROM COMMUNITY</div>
+        <div id="home-posts" class="post-feed"><div class="loading">Loading...</div></div>
+      </div>
+    </div>
+
+    <!-- COMMUNITY -->
+    <div id="pg-community" class="pg">
+      <div class="pg-hdr"><h2>Community</h2></div>
+      <div class="comm-tabs">
+        <button class="ctab active" onclick="commTab('feed',this)">Feed</button>
+        <button class="ctab" onclick="commTab('following',this)">Following</button>
+        <button class="ctab" onclick="commTab('trending',this)">Trending</button>
+      </div>
+      <div class="create-post">
+        <div class="cp-row">
+          <div class="cp-av"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="4" stroke="white" stroke-width="1.5"/><path d="M2 18c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="white" stroke-width="1.5"/></svg></div>
+          <textarea id="post-text" placeholder="Share something..."></textarea>
+        </div>
+        <div class="cp-actions">
+          <label class="cp-img-btn"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M4 16l3-3 2 2 4-5 4 6H4z"/><circle cx="6" cy="7" r="2"/><rect x="2" y="2" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>Photo<input type="file" id="post-img" accept="image/*" hidden onchange="previewImg(this)"/></label>
+          <img id="img-prev" class="img-prev hidden"/>
+          <button class="btn-main" onclick="createPost()">Post</button>
+        </div>
+      </div>
+      <div id="feed-feed" class="post-feed"><div class="loading">Loading...</div></div>
+      <div id="feed-following" class="post-feed hidden"><div class="loading">Loading...</div></div>
+      <div id="feed-trending" class="post-feed hidden"><div class="loading">Loading...</div></div>
+    </div>
+
+    <!-- PROFILE -->
+    <div id="pg-profile" class="pg">
+      <div class="prof-hero">
+        <div class="prof-av"><svg width="36" height="36" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="13" r="7" stroke="white" stroke-width="2"/><path d="M4 36c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke="white" stroke-width="2"/></svg></div>
+        <div><h2 id="prof-name">—</h2><div id="prof-handle" class="prof-handle">—</div><div id="prof-bio" class="prof-bio"></div></div>
+      </div>
+      <div class="prof-stats">
+        <div class="ps"><div class="ps-n" id="ps-posts">0</div><div class="ps-l">Posts</div></div>
+        <div class="ps"><div class="ps-n" id="ps-followers">0</div><div class="ps-l">Followers</div></div>
+        <div class="ps"><div class="ps-n" id="ps-following">0</div><div class="ps-l">Following</div></div>
+        <div class="ps"><div class="ps-n" id="ps-xp">0</div><div class="ps-l">XP</div></div>
+      </div>
+      <div class="xp-prog"><div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div><div class="xp-sub" id="xp-sub">0 / 1000 XP</div></div>
+      <div class="sec-eyebrow" style="padding:16px 20px 10px">MY POSTS</div>
+      <div id="my-posts" class="post-feed"></div>
+    </div>
+
+    <!-- GAMES -->
+    <div id="pg-games" class="pg">
+      <div class="pg-hdr"><h2>Games</h2><p>Play and earn XP</p></div>
+      <div id="games-grid" class="games-grid"><div class="loading">Loading...</div></div>
+    </div>
+
+    <!-- GAME PLAYER -->
+    <div id="pg-game-player" class="pg gp-page">
+      <div class="gp-bar">
+        <button class="back-btn" onclick="go('games')"><svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M12 4L6 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Back</button>
+        <span id="gp-name" class="gp-name"></span>
+      </div>
+      <iframe id="game-frame" src="" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+    <!-- TRACKS -->
+    <div id="pg-tracks" class="pg">
+      <div class="pg-hdr"><h2>My Tracks</h2><p>Your learning stats</p></div>
+      <div class="track-grid">
+        <div class="tc purple"><div class="tc-l">Games Played</div><div class="tc-n" id="tr-games">0</div></div>
+        <div class="tc blue"><div class="tc-l">XP Earned</div><div class="tc-n" id="tr-xp">0</div></div>
+        <div class="tc green"><div class="tc-l">PDFs Read</div><div class="tc-n" id="tr-pdfs">0</div></div>
+        <div class="tc orange"><div class="tc-l">Time Spent</div><div class="tc-n" id="tr-time">0 min</div></div>
+      </div>
+      <div class="sec-eyebrow" style="padding:20px 20px 10px">ACTIVITY LOG</div>
+      <div id="act-log" class="act-list"><div class="loading">Loading...</div></div>
+    </div>
+
+    <!-- CHAT -->
+    <div id="pg-chat" class="pg chat-pg">
+      <div class="pg-hdr"><h2>Chat<span class="live-tag">Live</span></h2></div>
+      <div id="chat-msgs" class="chat-msgs"></div>
+      <div class="chat-bar">
+        <input type="text" id="chat-in" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMsg()"/>
+        <button class="send-btn" onclick="sendMsg()"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M2 10L18 2 10 18 9 11 2 10z"/></svg></button>
+      </div>
+    </div>
+
+    <!-- BOT -->
+    <div id="pg-bot" class="pg bot-pg">
+      <div class="pg-hdr"><h2>AI Learning Bot</h2><p>Ask anything — powered by Gemini AI</p></div>
+      <div id="bot-msgs" class="chat-msgs bot-msgs">
+        <div class="bot-row">
+          <div class="bot-av"><svg width="16" height="16" viewBox="0 0 20 20" fill="none"><rect x="4" y="6" width="12" height="9" rx="2" stroke="white" stroke-width="1.5"/><circle cx="8" cy="10" r="1" fill="white"/><circle cx="12" cy="10" r="1" fill="white"/><path d="M10 6V3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          <div class="bot-bubble">Hi! I am your AI learning assistant powered by Gemini. Ask me any question and I will explain it clearly.</div>
+        </div>
+      </div>
+      <div class="chat-bar">
+        <input type="text" id="bot-in" placeholder="Ask a question..." onkeydown="if(event.key==='Enter')sendBot()"/>
+        <button class="send-btn" onclick="sendBot()"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M2 10L18 2 10 18 9 11 2 10z"/></svg></button>
+      </div>
+    </div>
+
+    <!-- PDF -->
+    <div id="pg-pdf" class="pg">
+      <div class="pg-hdr"><h2>Study PDFs</h2><p>Read and earn XP</p></div>
+      <div id="pdf-topics" class="topic-row"></div>
+      <div id="pdf-list" class="pdf-list"><div class="loading">Loading...</div></div>
+    </div>
+
+    <!-- CERTIFICATES -->
+    <div id="pg-certificates" class="pg">
+      <div class="pg-hdr"><h2>Certificates</h2></div>
+      <div class="cert-soon">
+        <div class="cert-card-preview">
+          <div class="cert-logo-sm"><svg width="28" height="28" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="16" fill="url(#lgc)"/><path d="M13 24L22 15L31 24L22 33Z" fill="white" opacity="0.95"/><path d="M22 24L31 15L40 24L31 33Z" fill="white" opacity="0.45"/><defs><linearGradient id="lgc" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#7C3AED"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs></svg></div>
+          <div class="cert-label">Certificate of Achievement</div>
+          <div class="cert-name-ph">Your Name Here</div>
+          <div class="cert-blur"></div>
+        </div>
+        <h3>Coming Soon</h3>
+        <p>Complete games and learning tracks to earn your certificates.</p>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="pg-settings" class="pg">
+      <div class="pg-hdr"><h2>Settings</h2></div>
+      <div class="scard">
+        <div class="scard-title">Profile</div>
+        <div class="fg"><label>Display Name</label><input type="text" id="set-name" placeholder="Your name"/></div>
+        <div class="fg"><label>Bio</label><textarea id="set-bio" placeholder="Something about you"></textarea></div>
+        <button class="btn-main" onclick="saveSettings()">Save</button>
+      </div>
+      <div class="scard">
+        <div class="scard-title">Account</div>
+        <button class="btn-logout" onclick="doLogout()">Sign Out</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bnav">
+    <button class="bn active" id="bn-home" onclick="go('home')"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2L2 8v10h5v-5h6v5h5V8z"/></svg><span>Home</span></button>
+    <button class="bn" id="bn-bot" onclick="go('bot')"><svg width="19" height="19" viewBox="0 0 20 20" fill="none"><rect x="4" y="6" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="10" r="1" fill="currentColor"/><path d="M10 6V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Bot</span></button>
+    <button class="bn" id="bn-pdf" onclick="go('pdf')"><svg width="19" height="19" viewBox="0 0 20 20" fill="none"><path d="M4 2h8l4 4v12H4z" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v4h4" stroke="currentColor" stroke-width="1.5"/></svg><span>PDFs</span></button>
+    <button class="bn" id="bn-games" onclick="go('games')"><svg width="19" height="19" viewBox="0 0 20 20" fill="none"><rect x="2" y="5" width="16" height="10" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M7 10h2m1-1v2M13 10h.01M15 10h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Games</span></button>
+    <button class="bn" id="bn-profile" onclick="go('profile')"><svg width="19" height="19" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M2 18c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="currentColor" stroke-width="1.5"/></svg><span>Profile</span></button>
+  </nav>
+</div>
+
+<!-- POST MODAL -->
+<div id="post-modal" class="modal-bg hidden" onclick="closePostModal(event)">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div id="modal-post"></div>
+    <div class="modal-comments-title">Comments</div>
+    <div id="modal-comments"></div>
+    <div class="modal-comment-bar">
+      <input type="text" id="cmt-in" placeholder="Add a comment..."/>
+      <button onclick="postComment()">Send</button>
+    </div>
+  </div>
+</div>
+
+<script src="supabase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
